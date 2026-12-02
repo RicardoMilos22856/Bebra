@@ -114,7 +114,8 @@ function normalizeModelName(model) {
 // ==================== КЭШИНГ (только Claude) ====================
 function addCachingSupport(body) {
   if (!ENABLE_CACHING) return;
-  if (isClaudeModel(body.model)) {
+  const model = typeof body.model === "string" ? body.model.toLowerCase() : "";
+  if (isClaudeModel(model) || model.includes("argon")) {
     body.smart_cache = true;
   }
 }
